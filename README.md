@@ -1,104 +1,120 @@
-# 🌐 Automated Static Website with CI/CD
+# SCU University – Software Architecture Engineering Course
 
-![Deploy Static Website](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue?logo=github-actions)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Node.js](https://img.shields.io/badge/node-%3E%3D20.0.0-339933?logo=node.js)
+## Project Overview
 
-A beginner-friendly demonstration of a **Continuous Integration (CI)** and **Continuous Deployment (CD)** pipeline built with standard web technologies and **GitHub Actions**.
+This project is a static website for SCU University, created as part of a Software Engineering and DevOps project.
 
-Whenever changes are pushed to the `main` branch, GitHub Actions automatically executes automated static checks. If all tests pass, the site is deployed directly to **GitHub Pages**.
+The project demonstrates the implementation of a **CI/CD (Continuous Integration and Continuous Deployment) pipeline using GitHub Actions**.
 
----
+The website includes information about SCU University, Software Engineering, CI/CD Pipeline concepts, and the Software Architecture Engineering course.
 
-## 🚀 Features
+## Technologies Used
 
-* **Continuous Integration (CI):** Automated node-based testing suite that validates HTML structure and CSS links before publishing.
-* **Continuous Deployment (CD):** Zero-downtime deployment directly to GitHub Pages upon passing tests.
-* **Lightweight Setup:** Built using plain HTML, CSS, and vanilla JavaScript—no heavy framework required.
+- HTML5
+- CSS3
+- JavaScript
+- Node.js
+- Git and GitHub
+- GitHub Actions
+- GitHub Pages
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
-static-web-demo/
-├── src/
-│   ├── index.html       # Primary HTML web page
-│   └── style.css        # Stylesheet
-├── tests/
-│   └── site.test.js     # Automated CI static test suite
+static-web-demo-SE/
+│
 ├── .github/
 │   └── workflows/
-│       └── deploy.yml   # GitHub Actions CI/CD workflow config
-├── package.json         # Node.js project metadata & test scripts
-└── README.md            # Project documentation
+│       └── main.yml
+│
+├── src/
+│   ├── index.html
+│   └── style.css
+│
+├── tests/
+│   └── site.test.js
+│
+├── package.json
+└── README.md
 ```
 
----
+## CI/CD Pipeline
 
-## ⚙️ How the CI/CD Pipeline Works
+The project uses GitHub Actions to automate testing, building, and deployment.
 
-```text
-[ Developer Push ] 
-       │
-       ▼
-[ GitHub Actions Runner ]
-       │
-       ├──► Stage 1: Continuous Integration (CI)
-       │    ├── Checkout Repository Code
-       │    ├── Setup Node.js Environment
-       │    └── Execute `npm test` (File & Link Validation)
-       │
-       └──► Stage 2: Continuous Deployment (CD)
-            ├── Triggered ONLY if Stage 1 Passes ✅
-            ├── Package /src directory
-            └── Publish Live to GitHub Pages
-```
+The workflow is defined in:
 
----
+`.github/workflows/main.yml`
 
-## 🛠️ Local Development & Testing
+The pipeline consists of three separate jobs:
 
-You can run and test this project locally on your machine before pushing changes to GitHub.
+### 1. Test Job
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/YOUR-USERNAME/static-web-demo.git
-cd static-web-demo
-```
+- Checks out the repository.
+- Sets up Node.js.
+- Runs automated tests using `npm test`.
+- Verifies that the required website files and navigation tabs exist.
 
-### 2. Run Automated Tests
-Execute the local test suite using Node.js:
+### 2. Build Job
+
+- Runs after the Test job succeeds.
+- Creates a production directory named `dist`.
+- Copies the website files from `src` into `dist`.
+- Checks that `index.html` exists.
+- Uploads the production files as a GitHub Actions artifact named `website-build`.
+
+### 3. Deploy Job
+
+- Runs after the Build job succeeds.
+- Downloads the `website-build` artifact.
+- Configures GitHub Pages.
+- Uploads the deployment artifact.
+- Deploys the website using GitHub Pages.
+
+## Automatic Workflow Trigger
+
+The pipeline runs automatically whenever changes are pushed to the `main` branch.
+
+It can also be started manually using the `workflow_dispatch` event.
+
+This ensures that website changes are automatically tested, built, and deployed.
+
+## Running the Tests Locally
+
+Make sure Node.js is installed.
+
+Run the following command in the project directory:
+
 ```bash
 npm test
 ```
 
-**Expected Output:**
-```text
-Running website build tests...
-[PASSED] All website static checks passed successfully!
-```
+The automated test script is located at:
 
----
+`tests/site.test.js`
 
-## 📋 Setup & Deployment Guide
+## Live Website
 
-To host your own version of this automated website on GitHub:
+Visit the deployed website:
 
-1. **Fork or Push** this repository to your GitHub account.
-2. Go to your repository's **Settings** tab on GitHub.
-3. Select **Pages** from the left sidebar.
-4. Under **Build and deployment > Source**, choose **GitHub Actions**.
-5. Push a new commit to the `main` branch:
-   ```bash
-   git add .
-   git commit -m "feat: trigger pipeline"
-   git push origin main
-   ```
-6. Navigate to the **Actions** tab on GitHub to monitor the pipeline execution in real time!
+https://yousefAshraf25.github.io/static-web-demo-SE/
 
----
+## GitHub Repository
 
-## 📄 License
+https://github.com/yousefAshraf25/static-web-demo-SE
 
-This project is open source and available under the [MIT License](LICENSE).
+## Workflow Results
+
+The successful GitHub Actions workflow demonstrates:
+
+- Automated testing.
+- Successful website building.
+- Artifact upload and download between jobs.
+- Automated deployment to GitHub Pages.
+- Automatic execution after code changes are pushed to `main`.
+
+## Conclusion
+
+This project demonstrates how GitHub Actions can automate the software delivery process through separate Test, Build, and Deploy jobs.
+
+It provides an example of a simple CI/CD pipeline that improves development efficiency and enables automatic website deployment.
