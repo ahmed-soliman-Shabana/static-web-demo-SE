@@ -3,18 +3,16 @@ const assert = require('assert');
 
 console.log("🔍 Running CI test suite...");
 
-// 1. Verify critical files exist
 assert(fs.existsSync('src/index.html'), "❌ Error: src/index.html is missing!");
 assert(fs.existsSync('src/style.css'), "❌ Error: src/style.css is missing!");
 
 const html = fs.readFileSync('src/index.html', 'utf8');
 
-// 2. Check required course tabs exist in HTML
 const requiredTabs = [
-  'PES University',
-  'Software Engineering',
-  'CI/CD Pipeline',
-  'Instructable'
+  "SCU University",
+  "Software Engineering",
+  "CI/CD Pipeline",
+  "About the Course"
 ];
 
 requiredTabs.forEach(tabName => {
