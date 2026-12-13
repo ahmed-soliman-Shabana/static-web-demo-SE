@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project is a static website for SCU University, created as part of a Software Engineering and DevOps project.
+This project is a static website for SCU University, created as part of a Software Architecture Engineering Project.
 
 The project demonstrates the implementation of a **CI/CD (Continuous Integration and Continuous Deployment) pipeline using GitHub Actions**.
 
@@ -20,7 +20,7 @@ The website includes information about SCU University, Software Engineering, CI/
 
 ## Project Structure
 
-```text
+```
 static-web-demo-SE/
 │
 ├── .github/
