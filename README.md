@@ -8,7 +8,7 @@ The project demonstrates the implementation of a **CI/CD (Continuous Integration
 
 The website includes information about SCU University, Software Engineering, CI/CD Pipeline concepts, and the Software Architecture Engineering course.
 
-## Technologies Used
+ Technologies Used
 
 - HTML5
 - CSS3
