@@ -1,4 +1,4 @@
-# SCU University – Software Architecture Engineering Course
+# SCU University – Software Architecture Engineering Courses
 
 ## Project Overview
 
